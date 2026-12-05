@@ -1,0 +1,605 @@
+
+<html>
+<head>
+<title>Java Concurrency Stress test report</title>
+ <style type="text/css">
+   * { font-family: Arial; }
+   table { font-size: 9pt; }
+   a { color: #000000; }
+   .progress { padding: 0px; }
+   .header { text-align: left; }
+   .section1 { font-size: 12pt; background-color: #BDB76B; color: #000000; font-weight: bold;}
+   .section2 { font-size: 12pt; background-color: #F0E68C; color: #000000; font-weight: bold;}
+   .cell1 { background-color: #FAFAD2; }
+   .cell2 { background-color: #EEE8AA; }
+   .passedProgress { background-color: #00AA00; color: #FFFFFF; text-align: center; font-weight: bold; }
+   .failedProgress { background-color: #FF0000; color: #FFFFFF; text-align: center; font-weight: bold; }
+   .passed { color: #00AA00; text-align: center; font-weight: bold; }
+   .failed { color: #FF0000; text-align: center; font-weight: bold; }
+   .interesting { color: #0000FF; text-align: center; font-weight: bold; }
+   .spec { color: #AAAA00; text-align: center; font-weight: bold; }
+   .endResult { font-size: 48pt; text-align: center; font-weight: bold; }
+ </style>
+</head>
+<body>
+<h1>org.jmm.MPReleaseAcquire</h1>
+<h3>Description and references</h3>
+<p>null</p>
+<h3>Environment</h3>
+<table>
+<tr>
+<td nowrap>java.specification.name</td>
+<td nowrap>Java Platform API Specification</td>
+</tr>
+<tr>
+<td nowrap>java.specification.vendor</td>
+<td nowrap>Oracle Corporation</td>
+</tr>
+<tr>
+<td nowrap>java.specification.version</td>
+<td nowrap>27</td>
+</tr>
+<tr>
+<td nowrap>java.vendor</td>
+<td nowrap>Eclipse Adoptium</td>
+</tr>
+<tr>
+<td nowrap>java.version</td>
+<td nowrap>27.0.1.0.2</td>
+</tr>
+<tr>
+<td nowrap>java.vm.name</td>
+<td nowrap>OpenJDK 64-Bit Server VM</td>
+</tr>
+<tr>
+<td nowrap>java.vm.vendor</td>
+<td nowrap>Eclipse Adoptium</td>
+</tr>
+<tr>
+<td nowrap>java.vm.version</td>
+<td nowrap>27.0.1.0.2+1</td>
+</tr>
+<tr>
+<td nowrap>os.arch</td>
+<td nowrap>aarch64</td>
+</tr>
+<tr>
+<td nowrap>os.name</td>
+<td nowrap>Mac OS X</td>
+</tr>
+<tr>
+<td nowrap>os.version</td>
+<td nowrap>26.6.2</td>
+</tr>
+</table>
+<h3>Results</h3>
+<table cellpadding=5 border=1>
+<tr>
+<th>Compilation Mode</th>
+<th>Scheduling Class</th>
+<th>Java Options</th>
+<th>Status</th>
+<th colspan=2>Observed States</th>
+</tr>
+<tr>
+<th colspan=4></th>
+<th nowrap align='center'>0, -1</th>
+<th nowrap align='center'>1, 42</th>
+</tr>
+<tr>
+<td colspan=4></td>
+<td>Acceptable</td>
+<td>Acceptable</td>
+</tr>
+<tr>
+<td colspan=4></td>
+<td>Reader did not observe publication</td>
+<td>Reader observed flag and data</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1205857</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2959794</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>143104</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3428627</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>83333</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3488398</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1653668282]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>83387</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3037784</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=2089609589]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>72374</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3345757</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=2145654688]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>61798</td>
+<td align='right' width='50.0%' bgColor=#00ff00>4441773</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=341085030]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>73645</td>
+<td align='right' width='50.0%' bgColor=#00ff00>4409446</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=778541279]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>65789</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3362582</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2902540</td>
+<td align='right' width='50.0%' bgColor=#00ff00>290311</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3895361</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1089490</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2648975</td>
+<td align='right' width='50.0%' bgColor=#00ff00>963716</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1168653721]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2701984</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1013107</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=130170411]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2429580</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1705351</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1609154067]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2404066</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1751345</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1763622448]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2614478</td>
+<td align='right' width='50.0%' bgColor=#00ff00>895813</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=711091397]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3062130</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1103521</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3745923</td>
+<td align='right' width='50.0%' bgColor=#00ff00>204688</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1010548560]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3530655</td>
+<td align='right' width='50.0%' bgColor=#00ff00>163956</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=184975779]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3288454</td>
+<td align='right' width='50.0%' bgColor=#00ff00>334477</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1862068933]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3957672</td>
+<td align='right' width='50.0%' bgColor=#00ff00>269419</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=316402638]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3341843</td>
+<td align='right' width='50.0%' bgColor=#00ff00>240128</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: Interpreter
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=368440466]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3786614</td>
+<td align='right' width='50.0%' bgColor=#00ff00>225437</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3070578</td>
+<td align='right' width='50.0%' bgColor=#00ff00>664993</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1063537095]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3104712</td>
+<td align='right' width='50.0%' bgColor=#00ff00>723019</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1107436726]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2975616</td>
+<td align='right' width='50.0%' bgColor=#00ff00>770195</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1797111879]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2823555</td>
+<td align='right' width='50.0%' bgColor=#00ff00>881296</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=263660756]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2997101</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1107110</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C1
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=941556796]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3462524</td>
+<td align='right' width='50.0%' bgColor=#00ff00>733847</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3247776</td>
+<td align='right' width='50.0%' bgColor=#00ff00>764275</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=141042332]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3083389</td>
+<td align='right' width='50.0%' bgColor=#00ff00>785302</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=141089599]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3151574</td>
+<td align='right' width='50.0%' bgColor=#00ff00>880957</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=2056661681]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>3087151</td>
+<td align='right' width='50.0%' bgColor=#00ff00>914660</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=389108505]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2729487</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1251844</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    writer: C2
+    reader: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    writer: package group free, core group free
+    reader: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=673679790]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='50.0%' bgColor=#00ff00>2906957</td>
+<td align='right' width='50.0%' bgColor=#00ff00>1033414</td>
+</tr>
+</table>
+<h3>Messages</h3>
+<h3>VM Output Streams</h3>
+<h3>VM Error Streams</h3>
+</body>
+</html>
