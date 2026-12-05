@@ -125,23 +125,23 @@ The Java source files for all tests are located in `src/main/java/org/jmm/`.
 
 Message Passing tests examine whether a thread that observes a updated flag also observes the data written before that flag. They demonstrate how different access modes affect visibility and ordering.
 
-| Test | Description |
-|---|---|
-| **MPPlain** | Uses ordinary plain reads and writes for both the data and flag variables. It examines whether a thread can observe the flag as updated while still reading the old data value. This illustrates the effects of unsynchronized data races and the absence of a happens-before relationship. |
-| **MPOpaque** | Uses an opaque write and read for the flag, while the data variable uses plain accesses. It explores the ordering and coherence guarantees of opaque accesses and whether observing the updated flag ensures visibility of the preceding data write. |
-| **MPReleaseAcquire** | Updates the data using a release write to the flag and reads the flag using an acquire access. When the acquire observes the corresponding release, the synchronization ordering should prevent the reader from observing the old data value. |
-| **MPVolatile** | Uses a volatile flag to modify the data. It examines the happens-before relationship established by volatile write/read synchronization and whether the reader can observe the updated flag without observing the preceding data write. |
+| Test | Description | JCStress |
+|---|---|---|
+| **MPPlain** | Uses ordinary plain reads and writes for both the data and flag variables. It examines whether a thread can observe the flag as updated while still reading the old data value. This illustrates the effects of unsynchronized data races and the absence of a happens-before relationship.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.MPPlain.html)|
+| **MPOpaque** | Uses an opaque write and read for the flag, while the data variable uses plain accesses. It explores the ordering and coherence guarantees of opaque accesses and whether observing the updated flag ensures visibility of the preceding data write.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.MPOpaque.html)|
+| **MPReleaseAcquire** | Updates the data using a release write to the flag and reads the flag using an acquire access. When the acquire observes the corresponding release, the synchronization ordering should prevent the reader from observing the old data value.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.MPReleaseAcquire.html)|
+| **MPVolatile** | Uses a volatile flag to modify the data. It examines the happens-before relationship established by volatile write/read synchronization and whether the reader can observe the updated flag without observing the preceding data write.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.MPVolatile.html)|
 
 ### Store Buffering (SB)
 
 Store Buffering tests examine whether two threads can each read the old value of a variable written by the other thread. They are useful for understanding store-load ordering and the effects of synchronization.
 
-| Test | Description |
-|---|---|
-| **SBPlain** | Each thread writes to one plain variable and reads the variable written by the other thread. It tests whether both reads can observe the initial value, demonstrating the weak guarantees of unsynchronized plain accesses. |
-| **SBOpaque** | Uses opaque accesses for the reads and writes in the Store Buffering pattern. It investigates whether opaque access ordering is sufficient to prevent both threads from observing the initial values. |
-| **SBReleaseAcquire** | Uses release writes and acquire reads in both threads. It examines whether both reads can still observe the initial values when neither acquire reads from the other thread's release write. |
-| **SBVolatile** | Uses volatile reads and writes in the Store Buffering pattern. The volatile synchronization and ordering rules should prevent both threads from observing the initial values simultaneously. |
+| Test | Description | JCStress |
+|---|---|---|
+| **SBPlain** | Each thread writes to one plain variable and reads the variable written by the other thread. It tests whether both reads can observe the initial value, demonstrating the weak guarantees of unsynchronized plain accesses.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.SBPlain.html)|
+| **SBOpaque** | Uses opaque accesses for the reads and writes in the Store Buffering pattern. It investigates whether opaque access ordering is sufficient to prevent both threads from observing the initial values.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.SBOpaque.html)|
+| **SBReleaseAcquire** | Uses release writes and acquire reads in both threads. It examines whether both reads can still observe the initial values when neither acquire reads from the other thread's release write.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.SBReleaseAcquire.html)|
+| **SBVolatile** | Uses volatile reads and writes in the Store Buffering pattern. The volatile synchronization and ordering rules should prevent both threads from observing the initial values simultaneously.| [Result](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.SBVolatile.html)|
 
 ## Experimental Results
 
@@ -163,16 +163,6 @@ open results/index.html
 ```
 
 The exact report filename depends on the JCStress output generated by the run.
-
-### Viewing the Results on GitHub Pages
-
-This repository uses GitHub Pages to publish the experiment results. Thus, the reports can be accessed at:
-
-```text
-https://anand-sk.github.io/jmm-formal-vs-empirical/results/<html_file_name_with_extension>
-```
-
-Example: [https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.mpplain.html](https://anand-sk.github.io/jmm-formal-vs-empirical/results/org.jmm.mpplain.html)
 
 ## Interpreting the Results
 
